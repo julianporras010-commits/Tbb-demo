@@ -60,8 +60,8 @@ export const config: ConfigTbb = {
       id: 'dui',
       codigo: 'DUI',
       ciudad: 'Duitama',
-      direccion: 'Av. Las Américas #25-60',
-      mapsQuery: 'The Burger Bistro, Av. Las Américas #25-60, Duitama, Boyacá',
+      direccion: 'Av. Las Américas #25-54', // Tarjeta del local (2026-12-05)
+      mapsQuery: 'The Burger Bistro, Av. Las Américas #25-54, Duitama, Boyacá',
       horario: {
         dias: [0, 1, 2, 3, 4, 5, 6],
         abre: '12:00',
