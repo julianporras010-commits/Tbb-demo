@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/* Paleta de TBB. Mostaza de la guía de marca (#F5A70F, muestreado del logo: #F0A818).
+   Rojo de la cuña del logo (#B81412) y rojo de etiqueta de sus gráficas (#E0301E, texto blanco encima).
+   Contraste: mostaza/escena 9,98 · tinta/mostaza 9,38 · papel/escena 18,8 · rojo/papel 6,07. */
+@theme {
+  --color-escena: #0c0605;
+  --color-carbon: #1e1a18;
+  --color-papel: #f5f4f1;
+  --color-papel-2: #e8e6e1;
+  --color-tinta: #14100e;
+  --color-tinta-suave: #5a504a;
+  --color-niebla: #b8aea6;
+  --color-mostaza: #f5a70f;
+  --color-mostaza-2: #e89c0a;
+  --color-rojo: #b81412;
+  --color-etiqueta: #e0301e;
+
+  --font-titulo: var(--font-cartel), Impact, sans-serif;
+  --font-texto: var(--font-general), system-ui, sans-serif;
+
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-movimiento: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --paso-pequeno: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --paso-cuerpo: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --paso-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --paso-titulo: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --margen: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+}
+
+html {
+  scroll-padding-top: 5rem;
+  background: var(--color-escena);
+  color: var(--color-papel);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-texto);
+  font-size: var(--paso-cuerpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos de cartel: Big Shoulders gruesa, condensada, en mayúsculas. */
+.titulo,
+.cartel {
+  font-family: var(--font-titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-mostaza);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-mostaza);
+  color: var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hoja del selector y del pedido: sube desde abajo (celular) o aparece (escritorio). Entrada ease-out < 300 ms. */
+.hoja-entrar {
+  transition: transform 280ms var(--ease-salida), opacity 200ms ease-out;
+  @starting-style {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 640px) {
+  .hoja-entrar {
+    @starting-style {
+      transform: scale(0.96);
+      opacity: 0;
+    }
+  }
+}
+.velo-entrar {
+  transition: opacity 200ms ease-out;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.enlace-barra {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .enlace-barra:hover {
+    text-decoration-color: currentColor;
+  }
+  .marco img {
+    transition: transform 250ms var(--ease-salida);
+  }
+  .marco:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.no-barra {
+  scrollbar-width: none;
+}
+.no-barra::-webkit-scrollbar {
+  display: none;
+}
+
+/* La banda "Pídela ya": cambia de color al instante. */
+.banda-pedir:hover,
+.banda-pedir:focus-visible {
+  background: var(--color-escena);
+  color: var(--color-mostaza);
+}
+
+/* ===== Material AB: etiquetas rojas, cinta, stickers, bolsas, bordes rasgados ===== */
+
+/* Etiquetas rojas, como la gráfica de las Papas Montana de TBB. */
+.etiqueta-roja {
+  translate: 0 -50%;
+  background: var(--color-etiqueta);
+  color: #fff;
+  padding: 0.35em 0.7em;
+  font-weight: 500;
+  font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1.05rem);
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 220ms var(--ease-salida), transform 280ms var(--ease-salida);
+}
+.etiqueta-roja.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.etiqueta-roja.static {
+  position: static;
+  translate: none;
+  display: inline-block;
+}
+.etiqueta-linea {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 450ms var(--ease-salida);
+}
+.etiqueta-linea.is-visible {
+  stroke-dashoffset: 0;
+}
+.etiqueta-punto {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.etiqueta-punto.is-visible {
+  opacity: 1;
+}
+
+.sticker {
+  box-shadow: 0 10px 24px -14px rgb(20 16 14 / 0.55);
+}
+.cinta {
+  width: 88px;
+  height: 26px;
+  background: rgb(245 167 15 / 0.82);
+  z-index: 2;
+}
+.precio-sticker {
+  white-space: nowrap;
+  background: var(--color-etiqueta);
+  color: #fff;
+  font-family: var(--font-titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.35rem);
+  padding: 0.1em 0.5em;
+  max-width: calc(100% - 1rem);
+  rotate: -4deg;
+}
+.bolsa {
+  position: absolute;
+  inset: 0;
+  background: var(--color-papel);
+  clip-path: polygon(0 4%, 6% 0, 12% 4%, 18% 0, 24% 4%, 30% 0, 36% 4%, 42% 0, 48% 4%, 54% 0, 60% 4%, 66% 0, 72% 4%, 78% 0, 84% 4%, 90% 0, 96% 4%, 100% 0, 100% 100%, 0 100%);
+}
+.bolsa-pliegue {
+  position: absolute;
+  inset: 22px 0 auto;
+  height: 10px;
+  background: var(--color-papel-2);
+}
+.sticker-redondo {
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.6);
+  rotate: 12deg;
+}
+.borde-rasgado {
+  clip-path: polygon(0 60%, 4% 20%, 9% 70%, 14% 10%, 20% 65%, 26% 25%, 31% 80%, 37% 15%, 43% 60%, 49% 20%, 55% 75%, 61% 10%, 67% 55%, 73% 20%, 79% 70%, 85% 15%, 91% 65%, 96% 25%, 100% 55%, 100% 100%, 0 100%);
+}
+.borde-rasgado-arriba {
+  clip-path: polygon(0 40%, 5% 80%, 11% 30%, 17% 85%, 23% 35%, 29% 75%, 35% 20%, 41% 80%, 47% 30%, 53% 85%, 59% 35%, 65% 70%, 71% 25%, 77% 80%, 83% 30%, 89% 75%, 95% 35%, 100% 70%, 100% 100%, 0 100%);
+}
+
+/* Impresión de las tarjetas QR: 4 por hoja carta, 9 × 11,25 cm cada una. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .controles-qr {
+    display: none !important;
+  }
+  .hoja-qr {
+    display: grid !important;
+    grid-template-columns: repeat(2, 90mm) !important;
+    grid-auto-rows: 112.5mm;
+    gap: 12mm 10mm !important;
+    justify-content: center;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .celda-qr {
+    break-inside: avoid;
+    width: 90mm;
+  }
+  .celda-qr:nth-child(4n + 1) {
+    break-before: page;
+  }
+  .celda-qr:first-child {
+    break-before: auto;
+  }
+  .tarjeta-qr {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Entradas de sección (Revelador): solo con JavaScript (.mov) y sin "reducir movimiento". */
+.mov [data-revelar] {
+  transition:
+    opacity 600ms var(--ease-salida),
+    transform 700ms var(--ease-salida);
+  transition-delay: calc(var(--retardo, 0) * 75ms);
+}
+.mov [data-revelar]:not([data-visible]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-retardo="1"] {
+  --retardo: 1;
+}
+[data-retardo="2"] {
+  --retardo: 2;
+}
+[data-retardo="3"] {
+  --retardo: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiqueta-linea,
+  .etiqueta-roja {
+    transition: none;
+  }
+}
+
+/* Respuesta al presionar. */
+a,
+[aria-pressed] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* "Pregunta el precio" en las tarjetas: se parte en dos líneas en vez de salirse de la foto. */
+.precio-sticker.sin-precio {
+  white-space: normal;
+  max-width: 72%;
+  text-align: center;
+  line-height: 1.05;
+  font-size: 0.85rem;
+  padding: 0.25em 0.5em;
+}
+@media (min-width: 640px) {
+  .precio-sticker.sin-precio {
+    font-size: 1rem;
+  }
+}

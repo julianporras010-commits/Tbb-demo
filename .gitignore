@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.playwright-mcp/
+.taste-skill/
+referencias/instagram/*.jpg
+referencias/instagram/hd/
+referencias/instagram/cuadros/
+*.tsbuildinfo
+.env*
+.superpowers/
+next-env.d.ts
+qr-demo/
+.vercel
